@@ -2,27 +2,45 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Title</title>
     <style>
-        body{
-            background-color: #cef3e8;
+        .wrap{
+            width:80%;
+            margin:0 auto;
+            font-size:1em;
+            background-color: #bd485e;
+            padding:15px 20px;
+            color:#fff;
         }
-        h1{
-            font-size:40px;
+        .FormPart{
+            margin:15px 0;
+            position:relative;
         }
-        label{
-            font-size:25px;
-            font-weight:bold;
+        input[type="radio"],input[type="checkbox"]{
+            width:20px;
+            height:20px;
+            vertical-align: middle;
+            margin:0 2px;
+
+        }
+        input[type="radio"]~label{
+            line-height:2em;
+            letter-spacing: 0.2em;
         }
         input[type="text"]{
-            height:30px;
+            height:40px;
             outline:none;
+            display:block;
             width: 95%;
             font-size:20px;
             color:#333;
             margin:2px 0 10px;
             border:2px solid #fff;
+        }
+        input[type="date"]{
+            display:inline-block;
+            height:40px;
         }
         button{
             height: 50px;
@@ -31,38 +49,360 @@
             background-color: #32af84;
             color:white;
         }
-        input[type="radio"]{
-            width:20px;
-            height:20px;
-            vertical-align: middle;
-            margin:0 2px;
+        #buttons{
+            position:relative;
         }
+        button#copy{
+            background-color: #f18933;
+            position:absolute;
+            right:0;
+            top:0;
+        }
+        button#whatsappOnly{
+            background-color: #5f2768;
+        }
+        #forPickup{
+            display:none;
+        }
+        #bottomMsg{
+            margin-top:20px;
+            line-height:1.5em;
+            white-space:pre-line; 
+        }
+        #p_undef,#d_undef{
+            font-weight:bold;
+            color:yellow;
+            font-size:1.2em;
+            letter-spacing: 2px;
+            margin-left:15px;
+        }
+        #clearBtn{
+            background-color: #aaa;
+        }
+        @media screen and (max-width: 600px) {
+        #clearBtn{
+            position:absolute;
+            padding:10px 20px;
+            right:-10px;
+            top:-20px;
+
+        }
+    }
     </style>
 </head>
 <body>
-    <h1>送貨通知專用</h1>
-    <div>
-        <h3>預計到達時間</h3>
-        <input type="radio" name="dtime" id="dtime15" value="0" checked>
-        <label for="dtime15">15分鐘</label>
-        <input type="radio" name="dtime" id="dtime30" value="1">
-        <label for="dtime15">30分鐘</label>
-        <input type="radio" name="dtime" id="dtime60" value="2">
-        <label for="dtime60">1小時</label>
-    </div>
+<section class="wrap">
 
-    <h3>客戶電話:</h3>
-    <input type="text" id="tel">
-    <button onclick="sendmsg();">發送Whatsapp</button>
-    <script src="jquery-3.6.3.slim.min.js"></script>
+    <section class = "topForm">
+        <div class="FormPart">
+            <input id="types_d" type="radio" name="types" value="delivery" checked>
+            <label for="types_d">送貨</label>
+
+            <input id="types_p" type="radio" name="types" value="pickup" >
+            <label for="types_p">自取</label>
+
+            <input id="types_u" type="radio" name="types" value="unpaid" >
+            <label for="types_u">待付款</label>
+            <button id="clearBtn" type="button" onclick="clearForm();">Clear</button>
+        </div>
+        <form action="/" id="theForm">
+        <div class="FormPart">
+
+            
+            <label for="customer">客戶名稱:</label>
+            <input type="text" id="customer" placeholder="客戶名稱">
+
+            <label for="orderNo">單No.:</label>
+            <input type="text" id="orderNo" placeholder="訂單No.">
+
+            <label for="phone">電話:</label>
+            <input type="text" id="phone" placeholder="電話">
+
+            <div id="forDelivery">
+                <label for="d_date">送貨日期:</label>
+                <input type="date" id="d_date">
+                <input type="checkbox" id="fastDelivery">
+                <label for="fastDelivery">特快配送單</label>
+                <br>
+
+                <input id="d_morning" type="radio" name="d_time" value="0">
+                <label for="d_morning" >9-6</label>
+                <input id="d_noon" type="radio" name="d_time" value="1">
+                <label for="d_noon">1-6</label>
+
+                <input id="d_night" type="radio" name="d_time" value="2">
+                <label for="d_night">7-10</label>
+
+                <input id="d_jp" type="radio" name="d_time" value="3">
+                <label for="d_jp">JP送</label>
+                <div id="d_undef">未選時間段！</div>
+            </div>
+
+            <div id="forPickup">
+                <div>
+                    <label for="p_loc">自取門市:</label>
+                    <input id="p_loc1" type="radio" name="p_loc" value="hh" checked>
+                    <label for="p_loc1">紅磡</label>
+                    <input id="p_loc2" type="radio" name="p_loc" value="sw" checked>
+                    <label for="p_loc2">上環</label>
+                </div>
+
+                <label for="p_date">自取日期:</label>
+                <input type="date" id="p_date">
+                <span id="p_undef">未提供！</span>
+                <!-- 自取門市 -->
+
+
+            </div>
+
+            <div id="forUnpaid">
+                <label for="amount">待付金額：</label>
+                <input type="text" id="amount">
+            </div>
+        </div>
+        <div id="buttons">
+            <button type="button" id="whatsapp" onclick="sendWhatsApp();">WA確認</button>
+            <button type="button" id="whatsappOnly" onclick="sendOnly();">WA ONLY</button>
+            <button type="button" id="copy" onclick="copyMsg();">Copy Only</button>
+        </div>
+        </form>
+    </section>
+    <section id="bottomMsg">
+
+    </section>
+
+</section>
+
+
+<script src="jquery-3.6.3.slim.min.js"></script>
 <script>
-    function sendmsg(){
-        let tel=$("#tel").val();
-        let dtimearr=["15分鐘","30分鐘","1小時"];
-        let dtime=dtimearr[$("input[name='dtime']:checked").val()];
-        let msg=`您好,我是 *同順興* 送貨員,我們大概${dtime}左右到達，請問家裡有人收貨嗎? 如需放門口/大堂麻煩請告知，謝謝☺️🙏🏻`
-        window.open(`whatsapp://send?phone=852${tel}&text=${msg}`, '_blank');
-    }   
+    $(function(){
+        changeDandP();
+        // 切換送貨自取
+        $("input[name='types']").change(function(){
+            changeDandP();
+        })
+        setDefault();
+
+    })
+    function setDefault(){
+        // 設置送貨自取min日期為今天
+        var today = new Date();
+        var dd = today.getDate();
+        var mm = today.getMonth()+1; //January is 0 so need to add 1 to make it 1!
+        var yyyy = today.getFullYear();
+        if(dd<10){
+            dd='0'+dd
+        }
+        if(mm<10){
+            mm='0'+mm
+        }
+
+        today = yyyy+'-'+mm+'-'+dd;
+        
+        var threedays = new Date();
+        threedays.setDate(threedays.getDate()+3);
+        console.log(threedays);
+        var dd3 = threedays.getDate();
+        console.log(dd3);
+        var mm3 = threedays.getMonth()+1; //January is 0 so need to add 1 to make it 1!
+        var yyyy3 = threedays.getFullYear();
+        if(dd3<10){
+            dd3='0'+dd3
+        }
+        if(mm3<10){
+            mm3='0'+mm3
+        }
+
+        threedays = yyyy3+'-'+mm3+'-'+dd3;
+
+
+        $("input[type='date']").attr("min", today);
+        $("#d_date").val(today);
+        // 自取默認3天後日期
+        $("#p_date").val(threedays);
+        //    設置自取“未提供"
+        // $("#p_date").change(function(){
+        //     if($("#p_date").val()==""){
+        //         $("#p_undef").show();
+        //     }else{
+        //         $("#p_undef").hide();
+
+        //     }
+        // })
+        //設置送貨“未選擇時間”
+        if($("input[name='d_time']:checked").val()){
+            $("#d_undef").hide();
+        }else{
+            $("#d_undef").show();
+        }
+        $("input[name='d_time']").change(function(){
+            $("#d_undef").hide();
+        })
+    }
+    function clearForm(){
+        $("#theForm")[0].reset();
+        changeDandP();
+        setDefault();
+
+    }
+    function changeDandP(){
+        if($("input[name='types']:checked").val()=="delivery"){
+            $("#forDelivery").show();
+            $("#forPickup").hide();
+            $("#forUnpaid").hide();
+        }else if($("input[name='types']:checked").val()=="pickup"){
+            $("#forDelivery").hide();
+            $("#forPickup").show();
+            $("#forUnpaid").hide();
+        }else if($("input[name='types']:checked").val()=="unpaid"){
+            $("#forDelivery").hide();
+            $("#forPickup").hide();
+            $("#forUnpaid").show();
+        }
+    }
+    function copyMsg() {
+        var types = $("input[name='types']:checked").val();
+        var customer = $("#customer").val();
+        var orderNo = $("#orderNo").val();
+        var phone = $("#phone").val();
+        // 日期取 日/月
+        var d_date = new Date($("#d_date").val()).getDate()+"/"+(new Date($("#d_date").val()).getMonth()+1)+"/"+(new Date($("#d_date").val()).getFullYear());
+        // 轉換星期幾
+        var weekday = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
+        var d_day = weekday[new Date($("#d_date").val()).getDay()];
+        var d_today="";
+        switch((new Date($("#d_date").val()).setHours(0,0,0,0) - new Date().setHours(0,0,0,0))/1000 / 60 / 60 / 24){
+            case 0:d_today = "今天"; break;
+            case 1:d_today = "明天"; break;
+            case 2:d_today = "後天"; break;
+            default: d_today="";
+        }
+        // 轉換時間段
+        var d_timePeriod = ["9AM-6PM","1PM-6PM","7PM-10PM","4-10"];
+        var d_time = $("input[name='d_time']:checked").val()?d_timePeriod[$("input[name='d_time']:checked").val()]:"";
+        var p_date = new Date($("#p_date").val()).getDate()+"/"+(new Date($("#p_date").val()).getMonth()+1)+"/"+(new Date($("#p_date").val()).getFullYear());
+        var p_day = weekday[new Date($("#p_date").val()).getDay()]
+
+        
+        /*送貨 - 自送*/
+        var fd = $("#fastDelivery").is(":checked")
+        console.log("fd",fd)
+        console.log("dtime",d_time);
+        var msg = "";
+        if(fd){
+            msg += `🚀🚀*特快配送單*🚀🚀\n`
+        }
+        if (types == "delivery" &&  $("input[name='d_time']:checked").val()<3) {
+            console.log("1")
+            msg += `Dear ${customer}您好，我是同順興Anna。我們已經收到您的網站｛#${orderNo}已完成付款｝送貨上門訂單，以下是您的送貨安排:
+
+📦📦 ${d_today} ${d_date} ${d_day} ${d_time}送貨📦📦
+
+實際到達時間根據當天訂單安排路線，送貨當天可再查詢大概到達時間，無法提前指定，請見諒🙇🏼‍♀️
+到達前我們會電話聯絡您😊 *請留意送貨通知手機號:52056664* 📞📞
+如有聯絡不上/無人收貨的情況，貨品將會送回至公司倉庫保存並需要另行安排派送
+
+收到貨後凍品請及時存放冰箱，食品保存方法可參閱常見問題：https://www.tshfoodhk.com/faq/
+
+感謝您的支持，如有任何問題，歡迎聯絡我。
+
+`;
+
+        }
+        /*送貨 - JP*/
+        else if(types == "delivery" && $("input[name='d_time']:checked").val()==3){
+            msg = `Dear ${customer}您好，我是同順興Anna。我們已經收到您的網站｛#${orderNo}已完成付款｝送貨上門訂單，以下是您的送貨安排:
+🚚您的訂單將通過運輸公司:    
+🗓預計最早送達日期: ${d_today} ${d_date} ${d_day} 
+🕣派送時間: 一般5-10PM之間派送，工商地址盡量會在7PM前派送
+❣實際到達日期根據運輸公司送貨安排有可能延遲至第二天送達，請見諒🙇🏼‍♀️
+司機派送之前會電話聯絡您，請注意接聽電話 📞📞 
+如有聯絡不上/無人收貨的情況，貨品將會送回至運輸公司倉庫保存並需要另行安排派送
+
+
+收到貨後凍品請及時存放冰箱，食品保存方法可參閱常見問題：https://www.tshfoodhk.com/faq/ 
+
+感謝您的支持，如有任何問題，歡迎聯絡我。
+`
+        }
+
+        /*自取*/
+        else if(types == "pickup"){
+            var p_msg = ""
+
+            if($("#p_date").val()==""){
+                p_msg = `*自取時間未提供， 請提供自取時間以便我們提前準備好您的訂單* `
+                $("#p_undef").show();
+            }else{
+                p_msg = `*自取日期:${p_day} ${p_date}*`
+
+            }
+            var ploc = ""
+            switch($("input[name='p_loc']:checked").val()){
+                case "hh": ploc=` 
+📍自取地址：
+*紅磡門市*
+紅磡鶴園街2G號地鋪CD3(匯豐銀行轉入去)
+地鐵土瓜灣D1出口,步行10分鐘, 巴士北拱街/庇利街/鶴園街站落
+⏰自取時間：
+星期一至日 : 10AM- 6PM
+(公眾假期休息)` ;break;
+                case "sw": ploc = `
+📍自取地址：
+*上環門市*
+香港西營盤干諾道西68號地下（中銀信用卡中心隔離)
+地鐵西營盤站A2出口/上環站C出口,步行5分鐘
+⏰自取時間：
+星期一至六 : 10AM- 6PM
+(星期日及公眾假期休息)
+                `;break;
+            }
+            msg = `Dear ${customer}您好，我是同順興Anna。我們已經收到您的網站｛#${orderNo}已完成付款｝到店自取訂單，
+
+🗓️${p_msg}
+
+🛍自取流程：
+到收銀處報上您的訂單編號{#${orderNo}}即可，我們會提前為您準備好您的商品。
+${ploc}
+感謝您的支持，如有任何問題，歡迎聯絡我。`
+
+
+        }
+        else if (types == "unpaid"){
+            var amount = $("#amount").val();
+            var orderNo = $("#orderNo").val();
+            msg = `Dear ${customer}您好，我是同順興Anna。我們已經收到您的網站｛#${orderNo} FPS/Payme付款｝訂單，
+訂單狀態： 待付款
+💰付款方法💰
+待支付金額：*$${amount}*
+Payme/FPS轉數快/AlipayHK :94670945
+Payme Link: https://payme.hsbc/tshfoodhk
+*付款後請附上截圖或入數紙,謝謝,我們會盡快為您安排送貨/自取*
+如需修改/取消訂單或有任何疑問，歡迎聯絡我
+`
+        }
+        $("#bottomMsg").html(msg);
+        navigator.clipboard.writeText(msg);
+        return msg;
+    }
+
+    function sendWhatsApp(){
+        var copymsg = copyMsg();
+        console.log(copymsg);
+        var phone = $("#phone").val();
+        navigator.clipboard.writeText(copymsg).then(function(){
+            window.open("whatsapp://send?phone=852"+phone);
+        });
+
+    }
+
+    function sendOnly(){
+        var phone = $("#phone").val();
+        window.open("whatsapp://send?phone=852"+phone);
+    }
+
+
 </script>
 </body>
 </html>
